@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Row — Twin-Panel Spot the Difference</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div class="brand">
+      <h1>Lantern Row</h1>
+      <p id="scene-name">Night Market</p>
+    </div>
+    <div class="meters" aria-live="polite">
+      <div class="meter remain"><span>Remaining</span><strong id="remaining">8</strong></div>
+      <div class="meter"><span>Found</span><strong id="found">0 / 8</strong></div>
+      <div class="meter"><span>Time</span><strong id="clock">3:00</strong></div>
+      <div class="meter"><span>Score</span><strong id="score">0</strong></div>
+      <div class="meter"><span>Streak</span><strong id="streak">×0</strong></div>
+    </div>
+    <nav class="tools">
+      <button id="hint-btn" type="button">Hint (H) · <span id="hints">3</span></button>
+      <button id="pause-btn" type="button">Pause (P)</button>
+      <button id="restart-btn" type="button">Restart (R)</button>
+      <button id="sound-btn" type="button">Sound on</button>
+    </nav>
+  </header>
+
+  <section id="board-wrap">
+    <canvas id="board" width="1180" height="500" tabindex="0"
+      aria-label="Two near-identical pictures. Click a difference, or move the crosshair with arrow keys and press Enter."></canvas>
+    <div id="overlay">
+      <div class="card">
+        <p class="kicker">A twin-panel hunting game</p>
+        <h2 id="overlay-title">Two markets. Eight lies.</h2>
+        <p id="overlay-text">Study both panels and click every place where they disagree.
+          Wrong guesses cost 3 seconds. A hint rings one hiding place.
+          Clear all three scenes — Night Market, Harbor Dawn, Rooftop Garden —
+          as the differences get sneakier.</p>
+        <div class="scene-pick" id="scene-pick"></div>
+        <button id="start-btn" type="button">Start hunting</button>
+        <p class="keys">Mouse click · Arrow keys / WASD move crosshair · Enter marks · H hint · P pause</p>
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+  </section>
+
+  <footer id="progress">
+    <div id="dots" aria-label="Differences found"></div>
+    <p id="status-line">Pick a scene to begin. The counter above always shows how many differences remain.</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
